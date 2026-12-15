@@ -38,12 +38,12 @@ export const HowItWorks: React.FC = () => {
         {steps.map((step) => (
           <div
             key={step.number}
-            className="relative border-2 border-ink-900 bg-white p-8 pt-12 hover:bg-ink-900 hover:text-white group transition-colors duration-300"
+            className="relative border-2 border-ink-900 bg-white p-8 pt-16 hover:bg-ink-900 hover:text-white group transition-colors duration-300"
           >
-            <span className="absolute -top-6 left-6 font-display text-8xl leading-none text-orange-500" aria-hidden="true">
+            <span className="absolute -top-9 left-6 z-0 font-display text-8xl leading-none text-orange-500" aria-hidden="true">
               {step.number}
             </span>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="relative z-10 flex items-center gap-3 mb-4">
               <step.icon className="text-orange-500" size={32} aria-hidden="true" />
               <h3 className="font-display text-3xl uppercase">{step.title}</h3>
             </div>
