@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Phone } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import { Section } from './Section';
 
 const cities = [
@@ -115,7 +115,7 @@ export const ServiceAreas: React.FC = () => {
               key={city}
               className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg hover:bg-orange-50 transition-colors"
             >
-              <span className="text-orange-500 flex-shrink-0 text-lg">📍</span>
+              <MapPin className="text-orange-500 flex-shrink-0" size={18} aria-hidden="true" />
               <span className="text-gray-700 font-medium">{city}</span>
             </div>
           ))}

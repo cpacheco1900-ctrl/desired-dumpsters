@@ -7,6 +7,8 @@ import { WhatWeAccept } from './components/WhatWeAccept';
 import { ServiceAreas } from './components/ServiceAreas';
 import { Features } from './components/Features';
 import { Testimonials } from './components/Testimonials';
+import { FAQ } from './components/FAQ';
+import { StickyCallBar } from './components/StickyCallBar';
 import { Booking } from './components/Booking';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -32,7 +34,7 @@ function App() {
   return (
     <div className="min-h-screen bg-white scroll-smooth">
       <Header />
-      <div className="pt-24 md:pt-28">
+      <div className="pt-20 md:pt-24">
         <main>
           <Hero />
           <Services />
@@ -42,11 +44,13 @@ function App() {
           <ServiceAreas />
           <Features />
           <Testimonials />
+          <FAQ />
           <Booking />
           <Contact />
         </main>
       </div>
       <Footer />
+      <StickyCallBar />
     </div>
   );
 }

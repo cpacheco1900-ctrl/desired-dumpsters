@@ -41,7 +41,7 @@ export const Header: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-24 md:h-28">
+          <div className="flex items-center justify-between h-20 md:h-24">
             <div className="flex flex-col items-center justify-center">
               <img
                 src="/transparent-logo.png"
@@ -101,7 +101,7 @@ export const Header: React.FC = () => {
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-16 z-40 md:hidden">
+        <div className="fixed inset-0 top-20 z-40 md:hidden">
           <div className="absolute inset-0 bg-black/20" onClick={() => setMobileMenuOpen(false)} />
           <div className="absolute right-0 top-0 bottom-0 w-64 bg-navy-500 shadow-lg slide-in-drawer">
             <nav className="flex flex-col gap-4 p-6 pt-8">

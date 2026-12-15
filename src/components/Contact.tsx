@@ -89,7 +89,7 @@ export const Contact: React.FC = () => {
                   onChange={handleChange}
                   required
                   placeholder="Your name"
-                  className="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-orange-500"
+                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                 />
               </div>
               <div>
@@ -100,7 +100,7 @@ export const Contact: React.FC = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="(616) 123-4567"
-                  className="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-orange-500"
+                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                 />
               </div>
               <div>
@@ -111,7 +111,7 @@ export const Contact: React.FC = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="your@email.com"
-                  className="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-orange-500"
+                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                 />
               </div>
               <div>
@@ -120,7 +120,7 @@ export const Contact: React.FC = () => {
                   name="service"
                   value={formData.service}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-orange-500"
+                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                 >
                   <option value="dumpster-rental">Dumpster Rental</option>
                   <option value="junk-removal">Junk Removal</option>
@@ -136,7 +136,7 @@ export const Contact: React.FC = () => {
                   onChange={handleChange}
                   rows={4}
                   placeholder="Tell us about your project..."
-                  className="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-orange-500"
+                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                 />
               </div>
               <div className="flex items-start gap-3">
@@ -170,11 +170,11 @@ export const Contact: React.FC = () => {
           <Card className="p-6">
             <h3 className="text-lg font-bold text-navy-900 mb-4">Get In Touch</h3>
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <Phone className="text-orange-500 w-5 h-5" />
+              <div className="flex items-start gap-3">
+                <Phone className="text-orange-500 w-5 h-5 flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm text-gray-500">Phone</p>
-                  <a href="tel:6163147778" className="text-orange-400 font-semibold">(616) 314-7778</a>
+                  <a href="tel:+16163147778" className="text-orange-600 font-semibold hover:text-orange-700">(616) 314-7778</a>
                 </div>
               </div>
               <div className="flex items-center gap-3">
