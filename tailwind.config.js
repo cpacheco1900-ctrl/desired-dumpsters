@@ -4,6 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
+        ink: {
+          700: '#1D1E22',
+          800: '#131417',
+          900: '#0A0A0B',
+        },
         navy: {
           50: '#F0F4F9',
           100: '#E1EAF3',
@@ -43,7 +48,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'system-ui', 'sans-serif'],
+        display: ['Anton', 'system-ui', 'sans-serif'],
       },
       spacing: {
         '128': '32rem',

@@ -13,7 +13,7 @@ export const Card: React.FC<CardProps> = ({ children, className = '', shadow = '
   };
 
   return (
-    <div className={`bg-white rounded-xl border border-gray-100 overflow-hidden ${shadowClasses[shadow]} ${className}`}>
+    <div className={`bg-white rounded-none border border-neutral-200 overflow-hidden ${shadowClasses[shadow]} ${className}`}>
       {children}
     </div>
   );

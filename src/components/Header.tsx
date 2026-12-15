@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
-import { Button } from './Button';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -36,30 +35,32 @@ export const Header: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-navy-500 shadow-lg' : 'bg-navy-500'
+        className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-ink-900 ${
+          scrolled ? 'shadow-[0_4px_20px_rgba(0,0,0,0.4)]' : ''
         }`}
       >
+        <div className="h-1 hazard-bar" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 md:h-24">
-            <div className="flex flex-col items-center justify-center">
+            <div className="flex items-center gap-3">
               <img
                 src="/transparent-logo.png"
                 alt="Desired Dumpsters"
-                className="h-14 md:h-16 w-auto object-contain"
+                className="h-12 md:h-14 w-auto object-contain"
               />
-              <span className="text-white font-bold text-sm md:text-base tracking-wide leading-tight">
-                Desired Dumpsters
+              <span className="hidden sm:block text-white font-display uppercase text-lg leading-none tracking-wide">
+                Desired
+                <span className="block text-orange-500">Dumpsters</span>
               </span>
             </div>
 
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-white hover:text-orange-400 font-semibold transition-colors"
+                  className="text-white hover:text-orange-500 font-sans font-semibold text-sm uppercase tracking-wider transition-colors"
                 >
                   {link.name}
                 </a>
@@ -69,31 +70,29 @@ export const Header: React.FC = () => {
             <div className="flex items-center gap-4">
               <a
                 href="tel:+16163147778"
-                className="hidden md:flex items-center gap-2 text-orange-400 hover:text-orange-300 font-semibold transition-colors"
+                className="hidden md:flex items-center gap-2 text-white hover:text-orange-400 font-display uppercase tracking-wider text-lg transition-colors"
               >
-                <Phone size={20} />
+                <Phone size={18} aria-hidden="true" />
                 (616) 314-7778
               </a>
-              <Button
-                variant="secondary"
-                size="md"
-                onClick={(e) => {
-                  e.preventDefault();
+              <button
+                onClick={() => {
                   const element = document.querySelector('#booking');
                   if (element) {
                     element.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="hidden md:inline-block border-orange-400 text-orange-400 hover:bg-orange-400 hover:text-navy-500"
+                className="hidden md:inline-block bg-orange-500 hover:bg-white hover:text-ink-900 text-white font-display uppercase tracking-wider px-6 py-3 transition-colors duration-300"
               >
-                BOOK NOW
-              </Button>
+                Book Now
+              </button>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden text-white p-2"
+                className="lg:hidden text-white p-2"
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               >
-                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
               </button>
             </div>
           </div>
@@ -101,44 +100,27 @@ export const Header: React.FC = () => {
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-20 z-40 md:hidden">
-          <div className="absolute inset-0 bg-black/20" onClick={() => setMobileMenuOpen(false)} />
-          <div className="absolute right-0 top-0 bottom-0 w-64 bg-navy-500 shadow-lg slide-in-drawer">
-            <nav className="flex flex-col gap-4 p-6 pt-8">
+        <div className="fixed inset-0 top-20 z-40 lg:hidden">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
+          <div className="absolute right-0 top-0 bottom-0 w-72 bg-ink-900 shadow-lg slide-in-drawer border-l-2 border-orange-500">
+            <nav className="flex flex-col p-6 pt-8">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-white hover:text-orange-400 font-semibold text-lg transition-colors"
+                  className="text-white hover:text-orange-500 font-display uppercase tracking-wider text-xl py-3 border-b border-white/10 transition-colors"
                 >
                   {link.name}
                 </a>
               ))}
-              <div className="border-t border-navy-400 pt-6 mt-2">
-                <a
-                  href="tel:+16163147778"
-                  className="flex items-center gap-2 text-orange-400 hover:text-orange-300 font-semibold text-lg mb-4"
-                >
-                  <Phone size={20} />
-                  (616) 314-7778
-                </a>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    const element = document.querySelector('#booking');
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' });
-                    }
-                  }}
-                  className="w-full border-orange-400 text-orange-400 hover:bg-orange-400 hover:text-navy-500"
-                >
-                  BOOK NOW
-                </Button>
-              </div>
+              <a
+                href="tel:+16163147778"
+                className="flex items-center gap-2 text-orange-500 font-display uppercase tracking-wider text-xl py-4"
+              >
+                <Phone size={20} aria-hidden="true" />
+                (616) 314-7778
+              </a>
             </nav>
           </div>
         </div>

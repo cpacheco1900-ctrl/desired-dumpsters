@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Phone, MapPin } from 'lucide-react';
 import { Section } from './Section';
+import { SectionHeading } from './SectionHeading';
 
 const cities = [
   'Allendale', 'Byron Center', 'Comstock Park',
@@ -103,40 +104,43 @@ export const ServiceAreas: React.FC = () => {
 
   return (
     <Section id="areas" bgColor="white">
-      <div className="space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">Service Areas</h2>
-          <p className="text-lg text-gray-600">We proudly serve over 20 West Michigan cities</p>
-        </div>
+      <SectionHeading
+        eyebrow="Where We Deliver"
+        title="Service Areas"
+        subtitle="We proudly serve over 20 West Michigan cities"
+      />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {cities.map((city) => (
-            <div
-              key={city}
-              className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg hover:bg-orange-50 transition-colors"
-            >
-              <MapPin className="text-orange-500 flex-shrink-0" size={18} aria-hidden="true" />
-              <span className="text-gray-700 font-medium">{city}</span>
-            </div>
-          ))}
-        </div>
+      <div className="mt-12 md:mt-16 flex flex-col sm:flex-row sm:flex-wrap border border-neutral-200 divide-y sm:divide-y-0 sm:divide-r divide-neutral-200">
+        {cities.map((city) => (
+          <div
+            key={city}
+            className="flex items-center gap-2 px-5 py-4 hover:bg-orange-50 transition-colors border-b sm:border-b-0 border-neutral-200 flex-1 basis-[calc(25%-1px)] min-w-[45%] sm:min-w-0"
+          >
+            <MapPin className="text-orange-500 flex-shrink-0" size={16} aria-hidden="true" />
+            <span className="text-gray-800 font-medium text-sm">{city}</span>
+          </div>
+        ))}
+      </div>
 
-        <div className="rounded-xl overflow-hidden shadow-lg" style={{ height: '500px' }}>
+      <div className="mt-6 relative border-4 border-ink-900">
+        <div className="absolute top-0 left-0 right-0 h-2 hazard-bar z-10" aria-hidden="true" />
+        <div className="h-[400px] md:h-[500px]">
           <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
         </div>
+      </div>
 
-        <div className="bg-orange-50 border-2 border-orange-200 rounded-xl p-8 text-center">
-          <p className="text-gray-700 mb-4">
-            <span className="font-semibold">Don't see your city listed?</span>{' '}That doesn't mean we can't help!
-          </p>
-          <a
-            href="tel:+16163147778"
-            className="inline-flex items-center gap-2 text-orange-500 font-bold hover:text-orange-600 transition-colors"
-          >
-            <Phone size={20} />
-            Call us at (616) 314-7778 to check availability
-          </a>
-        </div>
+      <div className="mt-6 bg-ink-900 p-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="text-neutral-300 text-center md:text-left">
+          <span className="font-display uppercase text-white text-lg">Don't see your city listed?</span>{' '}
+          That doesn't mean we can't help!
+        </p>
+        <a
+          href="tel:+16163147778"
+          className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-white hover:text-ink-900 text-white font-display uppercase tracking-wider text-lg px-8 py-4 transition-colors duration-300"
+        >
+          <Phone size={20} aria-hidden="true" />
+          Call (616) 314-7778
+        </a>
       </div>
     </Section>
   );

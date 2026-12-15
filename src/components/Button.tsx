@@ -13,11 +13,11 @@ export const Button: React.FC<ButtonProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = 'font-semibold rounded-lg transition-all duration-300 font-display';
+  const baseStyles = 'font-display uppercase tracking-wider rounded-none transition-all duration-300 inline-flex items-center justify-center gap-2';
 
   const variants = {
-    primary: 'bg-orange-500 text-white hover:bg-orange-600 active:scale-95',
-    secondary: 'border-2 border-orange-500 text-orange-500 hover:bg-orange-50 active:scale-95',
+    primary: 'bg-orange-500 text-white hover:bg-white hover:text-ink-900',
+    secondary: 'border-2 border-current hover:bg-current/10 active:scale-95',
     phone: 'text-orange-500 hover:text-orange-600 underline font-semibold',
   };
 

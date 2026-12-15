@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Section } from './Section';
+import { SectionHeading } from './SectionHeading';
 
 export const Booking: React.FC = () => {
   useEffect(() => {
@@ -27,14 +28,16 @@ export const Booking: React.FC = () => {
 
   return (
     <Section id="booking" bgColor="light">
-      <div className="space-y-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">Ready to Book?</h2>
-          <p className="text-lg text-gray-600">Schedule your dumpster rental today</p>
-        </div>
+      <SectionHeading
+        eyebrow="Schedule Delivery"
+        title="Ready to Book?"
+        subtitle="Schedule your dumpster rental today"
+        align="center"
+      />
 
+      <div className="mt-12">
         <div
-          className="calendly-inline-widget"
+          className="calendly-inline-widget border-4 border-ink-900"
           data-url="https://calendly.com/cpacheco1900/dumpster-delivery?background_color=0f172a&text_color=ffffff&primary_color=ea580c"
           style={{ minWidth: '320px', height: '700px' }}
         >

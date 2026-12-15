@@ -1,16 +1,12 @@
 import React from 'react';
-import { Check } from 'lucide-react';
+import { Check, Phone } from 'lucide-react';
 import { Section } from './Section';
-import { Card } from './Card';
-import { Button } from './Button';
-import { Badge } from './Badge';
+import { SectionHeading } from './SectionHeading';
 
 const pricingPlans = [
   {
     name: '15 Yard Dumpster',
     price: 375,
-    image: '/dumpster.jpg',
-    popular: false,
     dimensions: '12ft long × 8ft wide × 5ft high',
     description: 'Perfect for small home cleanouts, bathroom or kitchen remodels, and single-room renovations.',
     features: [
@@ -26,8 +22,6 @@ const pricingPlans = [
   {
     name: '20 Yard Dumpster',
     price: 400,
-    image: '/Final_PnG_Red_Dumpster_transparent.png',
-    popular: false,
     dimensions: '14ft long × 8ft wide × 6ft high',
     description: 'Ideal for whole-home cleanouts, large construction projects, deck removals, and roofing jobs.',
     features: [
@@ -51,84 +45,73 @@ export const Pricing: React.FC = () => {
   };
 
   return (
-    <Section id="pricing" bgColor="white">
-      <div className="space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">Transparent Pricing</h2>
-          <p className="text-lg text-gray-600">What we quote is what you pay. No hidden fees, no surprises.</p>
-        </div>
+    <Section id="pricing" bgColor="ink">
+      <SectionHeading
+        eyebrow="Flat-Rate. No Surprises."
+        title="Transparent Pricing"
+        subtitle="What we quote is what you pay. No hidden fees, no surprises."
+        dark
+      />
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {pricingPlans.map((plan) => (
-            <Card
-              key={plan.name}
-              shadow={plan.popular ? 'lg' : 'sm'}
-              className={`relative overflow-hidden transition-all hover:shadow-card-lg ${
-                plan.popular ? 'md:ring-2 md:ring-orange-500 md:scale-105' : ''
-              }`}
-            >
-              {plan.popular && (
-                <div className="absolute top-0 left-0 right-0 bg-orange-500 text-white text-center py-2 font-bold text-sm">
-                  MOST POPULAR
-                </div>
-              )}
+      <div className="mt-12 md:mt-16 grid md:grid-cols-2 gap-6 lg:gap-8">
+        {pricingPlans.map((plan, index) => (
+          <div
+            key={plan.name}
+            className="relative bg-ink-800 border border-white/15 hover:border-orange-500 transition-colors duration-300"
+          >
+            <div className="absolute top-0 left-0 font-display text-7xl text-white/5 leading-none p-4 select-none" aria-hidden="true">
+              {index === 0 ? '15' : '20'}
+            </div>
 
-              <div className={`p-8 space-y-8 ${plan.popular ? 'pt-16' : ''}`}>
-                <div>
-                  <h3 className="text-2xl font-bold text-navy-900 mb-1">{plan.name}</h3>
-                  <p className="text-sm text-orange-500 font-semibold mb-2">{plan.dimensions}</p>
-                  <p className="text-gray-600 text-sm mb-4">{plan.description}</p>
-                  <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-5xl font-bold text-orange-500">${plan.price}</span>
-                    <span className="text-gray-600 font-semibold">for 3 days</span>
-                  </div>
-                  <Badge variant="success">No Hidden Fees</Badge>
-                </div>
-
-                <div className="rounded-lg overflow-hidden h-48 bg-gray-100">
-                  <img
-                    src={plan.image}
-                    alt={plan.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <ul className="space-y-4">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <Check className="text-green-500 flex-shrink-0 mt-1" size={20} />
-                      <span className="text-gray-700">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Button
-                  variant={plan.popular ? 'primary' : 'secondary'}
-                  size="lg"
-                  className={`w-full ${!plan.popular ? 'border-orange-500 text-orange-500 hover:bg-orange-50' : ''}`}
-                  onClick={handleScrollToBooking}
-                >
-                  Book Now
-                </Button>
+            <div className="relative p-8 md:p-10 space-y-6">
+              <div>
+                <p className="font-sans font-semibold text-xs tracking-[0.25em] uppercase text-orange-400 mb-2">
+                  {plan.dimensions}
+                </p>
+                <h3 className="font-display text-3xl md:text-4xl uppercase text-white">{plan.name}</h3>
               </div>
-            </Card>
-          ))}
-        </div>
 
-        <div className="bg-green-50 border-2 border-green-200 rounded-xl p-8 max-w-2xl mx-auto text-center">
-          <p className="text-gray-700 mb-2">
-            <span className="font-bold text-lg">Full-Service Cleanouts:</span>
-          </p>
-          <p className="text-gray-600 mb-4">
+              <div className="flex items-end gap-3 border-y border-white/15 py-6">
+                <span className="font-display text-7xl md:text-8xl text-orange-500 leading-none">${plan.price}</span>
+                <span className="font-display uppercase text-neutral-400 text-lg pb-2">/ 3 days</span>
+              </div>
+
+              <p className="text-neutral-300">{plan.description}</p>
+
+              <ul className="space-y-3">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3">
+                    <Check className="text-orange-500 flex-shrink-0 mt-1" size={18} aria-hidden="true" />
+                    <span className="text-neutral-300 text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={handleScrollToBooking}
+                className="w-full bg-orange-500 hover:bg-white hover:text-ink-900 text-white font-display uppercase tracking-wider text-lg py-4 transition-colors duration-300"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 border-2 border-orange-500 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="text-center md:text-left">
+          <p className="font-display uppercase text-2xl text-white">Full-Service Cleanouts:</p>
+          <p className="text-neutral-400 mt-1">
             Custom pricing based on project scope. Call us for a free estimate.
           </p>
-          <a
-            href="tel:+16163147778"
-            className="inline-block text-orange-500 font-bold hover:text-orange-600 transition-colors"
-          >
-            (616) 314-7778
-          </a>
         </div>
+        <a
+          href="tel:+16163147778"
+          className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-white hover:text-ink-900 text-white font-display uppercase tracking-wider text-xl px-8 py-4 transition-colors duration-300"
+        >
+          <Phone size={20} aria-hidden="true" />
+          (616) 314-7778
+        </a>
       </div>
     </Section>
   );

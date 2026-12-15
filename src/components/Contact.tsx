@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, Clock, MapPin } from 'lucide-react';
 import { Section } from './Section';
-import { Button } from './Button';
-import { Card } from './Card';
+import { SectionHeading } from './SectionHeading';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -64,63 +63,75 @@ export const Contact: React.FC = () => {
     setSubmitting(false);
   };
 
+  const inputClasses =
+    'w-full px-4 py-3 bg-white text-gray-900 placeholder-gray-400 border-2 border-neutral-300 focus:outline-none focus:border-orange-500 transition-colors';
+
+  const labelClasses = 'block text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-2';
+
   return (
-    <Section id="contact" className="bg-gray-900">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-white mb-4">Get a Free Quote</h2>
-        <p className="text-gray-400">Ready to get started? Contact us today for a free quote on dumpster rental services.</p>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <Card className="p-8">
+    <Section id="contact" className="bg-ink-800">
+      <SectionHeading
+        eyebrow="Get Started Today"
+        title="Get a Free Quote"
+        subtitle="Ready to get started? Contact us today for a free quote on dumpster rental services."
+        dark
+      />
+
+      <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="bg-white p-8 md:p-10 border-t-4 border-orange-500">
           {submitted ? (
-            <div className="text-center py-8">
-              <div className="text-green-600 text-5xl mb-4">✓</div>
-              <h3 className="text-xl font-bold text-navy-900 mb-2">Message Sent!</h3>
+            <div className="text-center py-12">
+              <div className="text-green-600 text-6xl mb-4" aria-hidden="true">✓</div>
+              <h3 className="font-display uppercase text-2xl text-ink-900 mb-2">Message Sent!</h3>
               <p className="text-gray-600">We'll be in touch shortly to confirm your details.</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label htmlFor="contact-name" className={labelClasses}>Name</label>
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
                   placeholder="Your name"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className={inputClasses}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                <label htmlFor="contact-phone" className={labelClasses}>Phone</label>
                 <input
+                  id="contact-phone"
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="(616) 123-4567"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className={inputClasses}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label htmlFor="contact-email" className={labelClasses}>Email</label>
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="your@email.com"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className={inputClasses}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Service Type</label>
+                <label htmlFor="contact-service" className={labelClasses}>Service Type</label>
                 <select
+                  id="contact-service"
                   name="service"
                   value={formData.service}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className={inputClasses}
                 >
                   <option value="dumpster-rental">Dumpster Rental</option>
                   <option value="junk-removal">Junk Removal</option>
@@ -129,14 +140,15 @@ export const Contact: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                <label htmlFor="contact-message" className={labelClasses}>Message</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
                   placeholder="Tell us about your project..."
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 placeholder-gray-400 border border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className={inputClasses}
                 />
               </div>
               <div className="flex items-start gap-3">
@@ -145,13 +157,13 @@ export const Contact: React.FC = () => {
                   id="smsConsent"
                   checked={smsConsent}
                   onChange={handleSmsConsent}
-                  className="mt-1 h-4 w-4 accent-orange-500 cursor-pointer"
+                  className="mt-1 h-4 w-4 accent-orange-500 cursor-pointer flex-shrink-0"
                 />
-                <label htmlFor="smsConsent" className="text-xs text-gray-600 cursor-pointer">
-                  <span className="text-gray-500 italic">(Optional)</span> I agree to receive SMS messages from Desired Dumpsters regarding my inquiry, booking confirmation, and scheduling. Message frequency varies up to 5 messages per month. Message and data rates may apply. Reply STOP to opt out or HELP for help. View our{' '}
-                  <a href="/privacy-policy" className="text-orange-400 underline">Privacy Policy</a>{' '}
+                <label htmlFor="smsConsent" className="text-xs text-gray-600 cursor-pointer leading-relaxed">
+                  <span className="italic">(Optional)</span> I agree to receive SMS messages from Desired Dumpsters regarding my inquiry, booking confirmation, and scheduling. Message frequency varies up to 5 messages per month. Message and data rates may apply. Reply STOP to opt out or HELP for help. View our{' '}
+                  <a href="/privacy-policy" className="text-orange-600 underline">Privacy Policy</a>{' '}
                   and{' '}
-                  <a href="/terms-and-conditions" className="text-orange-400 underline">Terms &amp; Conditions</a>.
+                  <a href="/terms-and-conditions" className="text-orange-600 underline">Terms &amp; Conditions</a>.
                 </label>
               </div>
               {smsConfirmed && (
@@ -160,47 +172,78 @@ export const Contact: React.FC = () => {
                 </p>
               )}
               {error && <p className="text-red-600 text-sm">{error}</p>}
-              <Button type="submit" disabled={submitting} className="w-full">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full bg-orange-500 hover:bg-ink-900 text-white font-display uppercase tracking-wider text-lg py-4 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 {submitting ? 'Sending...' : 'Send Message'}
-              </Button>
+              </button>
             </form>
           )}
-        </Card>
+        </div>
+
         <div className="space-y-6">
-          <Card className="p-6">
-            <h3 className="text-lg font-bold text-navy-900 mb-4">Get In Touch</h3>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Phone className="text-orange-500 w-5 h-5 flex-shrink-0 mt-0.5" />
+          <div className="bg-ink-900 border border-white/15 p-8 md:p-10 space-y-8">
+            <h3 className="font-display uppercase text-2xl text-white border-b-2 border-orange-500 pb-4 inline-block">
+              Get In Touch
+            </h3>
+
+            <div className="space-y-6">
+              <a href="tel:+16163147778" className="flex items-start gap-4 group">
+                <span className="bg-orange-500 p-3 flex-shrink-0">
+                  <Phone className="text-white" size={20} aria-hidden="true" />
+                </span>
                 <div>
-                  <p className="text-sm text-gray-500">Phone</p>
-                  <a href="tel:+16163147778" className="text-orange-600 font-semibold hover:text-orange-700">(616) 314-7778</a>
+                  <p className="text-sm text-neutral-400">Phone</p>
+                  <p className="font-display uppercase tracking-wider text-xl text-white group-hover:text-orange-400 transition-colors">
+                    (616) 314-7778
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-4">
+                <span className="bg-orange-500 p-3 flex-shrink-0">
+                  <Clock className="text-white" size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm text-neutral-400">Service Hours</p>
+                  <p className="text-white font-semibold">Monday - Saturday</p>
+                  <p className="text-white font-semibold">7:00 AM - 7:00 PM</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <Clock className="text-orange-500 w-5 h-5" />
+
+              <div className="flex items-start gap-4">
+                <span className="bg-orange-500 p-3 flex-shrink-0">
+                  <MapPin className="text-white" size={20} aria-hidden="true" />
+                </span>
                 <div>
-                  <p className="text-sm text-gray-500">Service Hours</p>
-                  <p className="text-gray-900">Monday - Saturday</p>
-                  <p className="text-gray-900">7:00 AM - 7:00 PM</p>
+                  <p className="text-sm text-neutral-400">Service Area</p>
+                  <p className="text-white font-semibold">Greater Grand Rapids &amp; West Michigan</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <MapPin className="text-orange-500 w-5 h-5" />
+
+              <a href="mailto:info@desireddumpsters.com" className="flex items-start gap-4 group">
+                <span className="bg-orange-500 p-3 flex-shrink-0">
+                  <Mail className="text-white" size={20} aria-hidden="true" />
+                </span>
                 <div>
-                  <p className="text-sm text-gray-500">Service Area</p>
-                  <p className="text-gray-900">Greater Grand Rapids &amp; West Michigan</p>
+                  <p className="text-sm text-neutral-400">Email</p>
+                  <p className="text-white font-semibold group-hover:text-orange-400 transition-colors break-all">
+                    info@desireddumpsters.com
+                  </p>
                 </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail className="text-orange-500 w-5 h-5" />
-                <div>
-                  <p className="text-sm text-gray-500">Email</p>
-                  <a href="mailto:info@desireddumpsters.com" className="text-orange-400">info@desireddumpsters.com</a>
-                </div>
-              </div>
+              </a>
             </div>
-          </Card>
+          </div>
+
+          <div className="hazard-bar p-1">
+            <div className="bg-orange-500 px-6 py-5">
+              <p className="font-display uppercase text-white text-lg leading-tight">
+                No Hidden Fees &nbsp;/&nbsp; Transparent Pricing &nbsp;/&nbsp; Locally Owned
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </Section>

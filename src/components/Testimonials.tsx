@@ -1,7 +1,7 @@
 import React from 'react';
 import { Star } from 'lucide-react';
 import { Section } from './Section';
-import { Card } from './Card';
+import { SectionHeading } from './SectionHeading';
 
 const testimonials = [
   {
@@ -27,32 +27,42 @@ const testimonials = [
 export const Testimonials: React.FC = () => {
   return (
     <Section bgColor="white">
-      <div className="space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">What Customers Say</h2>
-          <p className="text-lg text-gray-600">Real feedback from real customers in West Michigan</p>
-        </div>
+      <SectionHeading
+        eyebrow="Real Feedback, Real Customers"
+        title="What Customers Say"
+        subtitle="Real feedback from real customers in West Michigan"
+        align="center"
+      />
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial) => (
-            <Card key={testimonial.name}>
-              <div className="p-8 space-y-4">
-                <div className="flex gap-1">
-                  {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star key={i} size={18} className="fill-orange-500 text-orange-500" />
-                  ))}
-                </div>
+      <div className="mt-12 md:mt-16 grid md:grid-cols-3 gap-6">
+        {testimonials.map((testimonial, index) => (
+          <figure
+            key={testimonial.name}
+            className="relative bg-neutral-100 border-l-4 border-orange-500 p-8 pt-10 flex flex-col"
+          >
+            <span
+              className="absolute top-2 right-4 font-display text-7xl text-orange-500/10 leading-none select-none"
+              aria-hidden="true"
+            >
+              {String(index + 1).padStart(2, '0')}
+            </span>
 
-                <p className="text-gray-700 italic">{testimonial.text}</p>
+            <div className="flex gap-1 mb-4">
+              {Array.from({ length: testimonial.rating }).map((_, i) => (
+                <Star key={i} size={18} className="fill-orange-500 text-orange-500" aria-hidden="true" />
+              ))}
+            </div>
 
-                <div className="pt-4 border-t border-gray-100">
-                  <p className="font-bold text-navy-900">{testimonial.name}</p>
-                  <p className="text-sm text-gray-600">{testimonial.location}</p>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
+            <blockquote className="text-gray-800 leading-relaxed flex-1">
+              {testimonial.text}
+            </blockquote>
+
+            <figcaption className="mt-6 pt-4 border-t border-neutral-300">
+              <p className="font-display uppercase text-ink-900 text-lg">{testimonial.name}</p>
+              <p className="text-sm text-gray-600">{testimonial.location}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </Section>
   );

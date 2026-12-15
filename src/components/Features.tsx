@@ -1,6 +1,7 @@
 import React from 'react';
 import { DollarSign, Zap, Heart, Truck, Clock, CheckCircle } from 'lucide-react';
 import { Section } from './Section';
+import { SectionHeading } from './SectionHeading';
 
 const features = [
   {
@@ -38,33 +39,31 @@ const features = [
 export const Features: React.FC = () => {
   return (
     <Section id="features" bgColor="light">
-      <div className="space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">Why Choose Us</h2>
-          <p className="text-lg text-gray-600">Excellence in service, transparency in pricing</p>
-        </div>
+      <SectionHeading
+        eyebrow="The Desired Difference"
+        title="Why Choose Us"
+        subtitle="Excellence in service, transparency in pricing"
+      />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={feature.title}
-              className="bg-white p-8 rounded-xl shadow-card hover:shadow-card-lg transition-all animate-fade-in"
-              style={{ animationDelay: `${index * 50}ms` }}
-            >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-orange-100">
-                    <feature.icon className="h-6 w-6 text-orange-500" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-navy-900 mb-2">{feature.title}</h3>
-                  <p className="text-gray-600">{feature.description}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="mt-12 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-neutral-200 bg-white">
+        {features.map((feature) => (
+          <div
+            key={feature.title}
+            className="group border-b border-r border-neutral-200 p-8 hover:bg-ink-900 transition-colors duration-300"
+          >
+            <feature.icon
+              className="text-orange-500 mb-5 transition-transform duration-300 group-hover:scale-110"
+              size={36}
+              aria-hidden="true"
+            />
+            <h3 className="font-display text-xl uppercase text-ink-900 group-hover:text-white mb-2 transition-colors duration-300">
+              {feature.title}
+            </h3>
+            <p className="text-gray-600 group-hover:text-neutral-400 text-sm leading-relaxed transition-colors duration-300">
+              {feature.description}
+            </p>
+          </div>
+        ))}
       </div>
     </Section>
   );

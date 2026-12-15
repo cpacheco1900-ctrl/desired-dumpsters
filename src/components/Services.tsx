@@ -1,11 +1,11 @@
 import React from 'react';
-import { Container, Trash2, CheckCircle } from 'lucide-react';
+import { Container, Trash2, CheckCircle, ArrowRight } from 'lucide-react';
 import { Section } from './Section';
-import { Card } from './Card';
-import { Button } from './Button';
+import { SectionHeading } from './SectionHeading';
 
 const services = [
   {
+    number: '01',
     title: 'Dumpster Rentals',
     description: 'Convenient roll-off dumpsters for any size project',
     icon: Container,
@@ -14,6 +14,7 @@ const services = [
     ctaHref: '#pricing',
   },
   {
+    number: '02',
     title: 'Junk Removal & Cleanout Services',
     description: 'Full-service cleanouts for homes and businesses',
     icon: Trash2,
@@ -33,47 +34,53 @@ export const Services: React.FC = () => {
 
   return (
     <Section id="services" bgColor="light">
-      <div className="space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">Our Services</h2>
-          <p className="text-lg text-gray-600">Choose the perfect solution for your cleanup needs</p>
-        </div>
+      <SectionHeading
+        eyebrow="What We Do"
+        title="Our Services"
+        subtitle="Choose the perfect solution for your cleanup needs"
+      />
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {services.map((service) => (
-            <Card key={service.title} shadow="lg" className="hover:shadow-card-lg transition-shadow">
-              <div className="p-8 space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="bg-orange-100 p-3 rounded-lg flex-shrink-0">
-                    <service.icon className="text-orange-500" size={28} />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-navy-900">{service.title}</h3>
-                    <p className="text-gray-600 mt-1">{service.description}</p>
-                  </div>
+      <div className="mt-12 md:mt-16 space-y-6">
+        {services.map((service) => (
+          <div
+            key={service.number}
+            className="group bg-white border border-neutral-200 hover:border-orange-500 transition-colors duration-300"
+          >
+            <div className="grid md:grid-cols-12">
+              <div className="md:col-span-2 flex md:flex-col items-center md:items-start justify-between md:justify-start p-6 md:p-8 border-b md:border-b-0 md:border-r border-neutral-200">
+                <span className="font-display text-5xl md:text-7xl text-neutral-200 group-hover:text-orange-500 transition-colors duration-300 leading-none">
+                  {service.number}
+                </span>
+                <service.icon className="text-ink-900 group-hover:text-orange-500 transition-colors duration-300" size={36} aria-hidden="true" />
+              </div>
+
+              <div className="md:col-span-7 p-6 md:p-8 space-y-5">
+                <div>
+                  <h3 className="font-display text-2xl md:text-3xl uppercase text-ink-900">{service.title}</h3>
+                  <p className="text-gray-600 mt-1">{service.description}</p>
                 </div>
-
-                <ul className="space-y-3">
+                <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
                   {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3">
-                      <CheckCircle className="text-green-500 flex-shrink-0" size={20} />
-                      <span className="text-gray-700">{feature}</span>
+                    <li key={feature} className="flex items-center gap-2">
+                      <CheckCircle className="text-orange-500 flex-shrink-0" size={18} aria-hidden="true" />
+                      <span className="text-gray-700 text-sm">{feature}</span>
                     </li>
                   ))}
                 </ul>
+              </div>
 
-                <Button
-                  variant="primary"
-                  size="md"
-                  className="w-full"
+              <div className="md:col-span-3 flex items-stretch border-t md:border-t-0 md:border-l border-neutral-200">
+                <button
                   onClick={() => handleNavClick(service.ctaHref)}
+                  className="w-full flex items-center justify-between px-6 md:px-8 py-5 md:py-0 font-display uppercase tracking-wider text-ink-900 hover:bg-orange-500 hover:text-white transition-colors duration-300 text-left"
                 >
                   {service.cta}
-                </Button>
+                  <ArrowRight size={20} aria-hidden="true" />
+                </button>
               </div>
-            </Card>
-          ))}
-        </div>
+            </div>
+          </div>
+        ))}
       </div>
     </Section>
   );

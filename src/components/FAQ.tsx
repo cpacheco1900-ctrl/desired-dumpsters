@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Phone } from 'lucide-react';
 import { Section } from './Section';
+import { SectionHeading } from './SectionHeading';
 
 const faqs = [
   {
@@ -45,53 +46,55 @@ export const FAQ: React.FC = () => {
 
   return (
     <Section id="faq" bgColor="white">
-      <div className="max-w-3xl mx-auto space-y-12">
-        <div className="text-center">
-          <p className="text-orange-500 font-display font-bold text-xs tracking-[0.2em] uppercase mb-3">
-            Questions &amp; Answers
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
-          <p className="text-lg text-gray-600">
-            Everything you need to know before you book
-          </p>
-        </div>
+      <SectionHeading
+        eyebrow="Questions & Answers"
+        title="Frequently Asked Questions"
+        subtitle="Everything you need to know before you book"
+        align="center"
+      />
 
-        <div className="divide-y divide-gray-200 border border-gray-200 rounded-xl overflow-hidden">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div key={faq.question} className={isOpen ? 'bg-gray-50' : 'bg-white'}>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 text-left px-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-                >
-                  <span className="font-display font-bold text-navy-900 text-base md:text-lg">
+      <div className="mt-12 md:mt-16 max-w-3xl mx-auto divide-y-2 divide-ink-900 border-y-2 border-ink-900">
+        {faqs.map((faq, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <div key={faq.question}>
+              <button
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+                className="w-full flex items-center justify-between gap-4 text-left py-5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              >
+                <span className="flex items-center gap-4">
+                  <span className="font-display text-2xl text-orange-500 hidden sm:block" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-display uppercase text-ink-900 text-lg md:text-xl group-hover:text-orange-600 transition-colors">
                     {faq.question}
                   </span>
-                  <ChevronDown
-                    size={20}
-                    aria-hidden="true"
-                    className={`flex-shrink-0 text-orange-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-6 pb-6 -mt-1">
-                    <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                </span>
+                <ChevronDown
+                  size={24}
+                  aria-hidden="true"
+                  className={`flex-shrink-0 text-orange-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {isOpen && (
+                <div className="pb-6 pl-0 sm:pl-14 pr-4 -mt-1">
+                  <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
 
-        <div className="bg-navy-900 rounded-xl p-8 text-center">
-          <p className="text-white font-display font-bold text-lg mb-2">Still have questions?</p>
-          <p className="text-navy-200 mb-5">We're happy to help — Monday to Saturday, 7:00 AM to 7:00 PM.</p>
+      <div className="mt-12 max-w-3xl mx-auto hazard-bar p-1">
+        <div className="bg-ink-900 p-8 text-center">
+          <p className="font-display uppercase text-2xl text-white mb-2">Still have questions?</p>
+          <p className="text-neutral-400 mb-6">We're happy to help — Monday to Saturday, 7:00 AM to 7:00 PM.</p>
           <a
             href="tel:+16163147778"
-            className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3 rounded-lg transition-colors duration-300"
+            className="inline-flex items-center gap-2 bg-orange-500 hover:bg-white hover:text-ink-900 text-white font-display uppercase tracking-wider text-lg px-8 py-4 transition-colors duration-300"
           >
             <Phone size={18} aria-hidden="true" />
             Call (616) 314-7778
